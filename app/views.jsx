@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { distances } from "../lib/sky/engine.mjs";
 import { api, Box, DataStatus, useData, origin } from "./shared";
 
 const tutorial =
@@ -129,11 +130,11 @@ function Verification({ compact }) {
           <strong>上海 GFS 历史检验</strong>　六档完全命中 {reference.exact}/
           {reference.count}，相差至多一档 {reference.withinOne}/
           {reference.count}。这批样本中，始终预报“基本不烧”可命中{" "}
-          {reference.majority}/{reference.count}。当前分级尚未超过这一基线。
+          {reference.majority}/{reference.count}。旧版在这批样本中尚未超过这一基线。
         </p>
       )}
       <p>
-        下表比较本网站独立算法与上海实况的六档评级。完全命中表示两档相同，相差一档以内另列统计。样本为历史回算，实际提前预报的表现还需要持续观测。
+        下表为采样加密前的上海历史回算。完全命中表示预报与实况等级相同，相差一档以内另列统计。新版 {distances.length} 点采样的准确率仍待实况检验。
       </p>
       <div className="scroller">
         <table>
@@ -222,8 +223,7 @@ export function Method() {
       <Box title="火烧云预报方法">
         <div className="stack">
           <p>
-            从观测地点沿日出或日落方位取 0、35、85、160、270、420 和 620
-            公里七个样点。每点读取所选模式的气压层高度、云量或相对湿度，结合低、中、高云和
+            从观测地点沿日出或日落方向，在 {distances.join("、")} 公里处共取 {distances.length} 个样点。每点读取所选模式的气压层高度、云量或相对湿度，结合低、中、高云和
             CAMS 气溶胶光学厚度，重建朝向太阳的大气截面。
           </p>
           <p>
