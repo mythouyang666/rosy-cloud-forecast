@@ -1,0 +1,5 @@
+Open-Meteo file-reader and file-format-wasm 0.0.21, GPL-2.0-only
+License: ../licenses/openmeteo-GPL-2.txt
+Bundled worker source: forecast-worker.js.map
+https://github.com/open-meteo/typescript-omfiles
+https://github.com/open-meteo/om-file-format

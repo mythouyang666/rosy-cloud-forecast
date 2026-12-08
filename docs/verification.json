@@ -1,0 +1,1708 @@
+{
+  "aggregates": [
+    {
+      "year": "2023",
+      "model": "GFS",
+      "possible": 40,
+      "labeled": 40,
+      "count": 40,
+      "exact": 17,
+      "withinOne": 27,
+      "majority": 27,
+      "majorityGrade": "基本不烧",
+      "confusion": [
+        [
+          15,
+          6,
+          5,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 5,
+        "misses": 6,
+        "falseAlarms": 7,
+        "correctNegatives": 22
+      }
+    },
+    {
+      "year": "2023",
+      "model": "EC",
+      "possible": 40,
+      "labeled": 40,
+      "count": 0,
+      "exact": 0,
+      "withinOne": 0,
+      "majority": 0,
+      "majorityGrade": null,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "year": "2025",
+      "model": "GFS",
+      "possible": 30,
+      "labeled": 6,
+      "count": 6,
+      "exact": 0,
+      "withinOne": 4,
+      "majority": 4,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 2,
+        "misses": 3,
+        "falseAlarms": 1,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "year": "2025",
+      "model": "EC",
+      "possible": 30,
+      "labeled": 6,
+      "count": 6,
+      "exact": 0,
+      "withinOne": 3,
+      "majority": 4,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 2,
+        "misses": 3,
+        "falseAlarms": 1,
+        "correctNegatives": 0
+      }
+    }
+  ],
+  "type": "历史拼接模式场回算",
+  "place": {
+    "name": "上海",
+    "lat": 31.24,
+    "lon": 121.4727
+  },
+  "engineSha256": "150350734a836f4ec269dab3fccbc4af857757f1b030ca3b2b4efcd1f874d638",
+  "classes": [
+    "基本不烧",
+    "微烧",
+    "小烧",
+    "小到中烧",
+    "中到大烧",
+    "大烧"
+  ],
+  "windows": [
+    {
+      "id": "2023",
+      "start": "2023-08-01",
+      "end": "2023-08-10",
+      "url": "https://sunsetbot.top/reanalysis/?intend=select_event&start_date=2023-08-01&end_date=2023-08-10&event=0&cloud=0&color=0&quality=0&sky=0&url=0&city_name=上海"
+    },
+    {
+      "id": "2025",
+      "start": "2025-06-01",
+      "end": "2025-06-05",
+      "url": "https://sunsetbot.top/record/custom/?intend=select_event&start_date=2025-06-01&end_date=2025-06-05&event=0&cloud=0&color=0&quality=0&sky=0&url=0"
+    },
+    {
+      "id": "2023-09",
+      "start": "2023-09-11",
+      "end": "2023-09-20",
+      "url": "https://sunsetbot.top/reanalysis/?intend=select_event&start_date=2023-09-11&end_date=2023-09-20&event=0&cloud=0&color=0&quality=0&sky=0&url=0&city_name=上海"
+    },
+    {
+      "id": "2025-05",
+      "start": "2025-05-01",
+      "end": "2025-05-10",
+      "url": "https://sunsetbot.top/record/custom/?intend=select_event&start_date=2025-05-01&end_date=2025-05-10&event=0&cloud=0&color=0&quality=0&sky=0&url=0"
+    }
+  ],
+  "groups": [
+    {
+      "window": "2023",
+      "model": "GFS",
+      "possible": 20,
+      "labeled": 20,
+      "count": 20,
+      "exact": 8,
+      "withinOne": 14,
+      "majority": 13,
+      "majorityGrade": "基本不烧",
+      "confusion": [
+        [
+          7,
+          3,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 4,
+        "misses": 2,
+        "falseAlarms": 4,
+        "correctNegatives": 10
+      }
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "possible": 20,
+      "labeled": 20,
+      "count": 0,
+      "exact": 0,
+      "withinOne": 0,
+      "majority": 0,
+      "majorityGrade": null,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "window": "2025",
+      "model": "GFS",
+      "possible": 10,
+      "labeled": 3,
+      "count": 3,
+      "exact": 0,
+      "withinOne": 1,
+      "majority": 2,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 0,
+        "misses": 3,
+        "falseAlarms": 0,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "window": "2025",
+      "model": "EC",
+      "possible": 10,
+      "labeled": 3,
+      "count": 3,
+      "exact": 0,
+      "withinOne": 2,
+      "majority": 2,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 1,
+        "misses": 2,
+        "falseAlarms": 0,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "possible": 20,
+      "labeled": 20,
+      "count": 20,
+      "exact": 9,
+      "withinOne": 13,
+      "majority": 14,
+      "majorityGrade": "基本不烧",
+      "confusion": [
+        [
+          8,
+          3,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 1,
+        "misses": 4,
+        "falseAlarms": 3,
+        "correctNegatives": 12
+      }
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "possible": 20,
+      "labeled": 20,
+      "count": 0,
+      "exact": 0,
+      "withinOne": 0,
+      "majority": 0,
+      "majorityGrade": null,
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 0,
+        "misses": 0,
+        "falseAlarms": 0,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "window": "2025-05",
+      "model": "GFS",
+      "possible": 20,
+      "labeled": 3,
+      "count": 3,
+      "exact": 0,
+      "withinOne": 3,
+      "majority": 2,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 2,
+        "misses": 0,
+        "falseAlarms": 1,
+        "correctNegatives": 0
+      }
+    },
+    {
+      "window": "2025-05",
+      "model": "EC",
+      "possible": 20,
+      "labeled": 3,
+      "count": 3,
+      "exact": 0,
+      "withinOne": 1,
+      "majority": 2,
+      "majorityGrade": "小到中烧",
+      "confusion": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "binary": {
+        "threshold": "小烧",
+        "hits": 1,
+        "misses": 1,
+        "falseAlarms": 1,
+        "correctNegatives": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-01",
+      "event": "rise",
+      "actual": "中到大烧",
+      "verdict": "小烧",
+      "score": 0.077,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-01",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "小烧",
+      "score": 0.098,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-02",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "小烧",
+      "score": 0.113,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-02",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "小烧",
+      "score": 0.083,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-03",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.044,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-03",
+      "event": "set",
+      "actual": "微烧",
+      "verdict": "小到中烧",
+      "score": 0.351,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-04",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.051,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "中到大烧",
+      "score": 0.463,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-05",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "小到中烧",
+      "score": 0.24,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-05",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.001,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-06",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-06",
+      "event": "set",
+      "actual": "小烧",
+      "verdict": "小烧",
+      "score": 0.148,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-07",
+      "event": "rise",
+      "actual": "小烧",
+      "verdict": "微烧",
+      "score": 0.02,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-07",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.013,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-08",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-08",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.013,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-09",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-09",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.051,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-10",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.024,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "GFS",
+      "date": "2023-08-10",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-01",
+      "event": "rise",
+      "actual": "中到大烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-01",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-02",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-02",
+      "event": "set",
+      "actual": "小到中烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-03",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-03",
+      "event": "set",
+      "actual": "微烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-04",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-05",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-05",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-06",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-06",
+      "event": "set",
+      "actual": "小烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-07",
+      "event": "rise",
+      "actual": "小烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-07",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-08",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-08",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-09",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-09",
+      "event": "set",
+      "actual": "小到中烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-10",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023",
+      "model": "EC",
+      "date": "2023-08-10",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2025",
+      "model": "GFS",
+      "date": "2025-06-03",
+      "event": "set",
+      "actual": "小烧",
+      "verdict": "微烧",
+      "score": 0.042,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025",
+      "model": "GFS",
+      "date": "2025-06-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "基本不烧",
+      "score": 0.016,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025",
+      "model": "GFS",
+      "date": "2025-06-05",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.054,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025",
+      "model": "EC",
+      "date": "2025-06-03",
+      "event": "set",
+      "actual": "小烧",
+      "verdict": "微烧",
+      "score": 0.06,
+      "modelId": "ecmwf_ifs025"
+    },
+    {
+      "window": "2025",
+      "model": "EC",
+      "date": "2025-06-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "小烧",
+      "score": 0.086,
+      "modelId": "ecmwf_ifs025"
+    },
+    {
+      "window": "2025",
+      "model": "EC",
+      "date": "2025-06-05",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.038,
+      "modelId": "ecmwf_ifs025"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-11",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.018,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-11",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.031,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-12",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.017,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-12",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.003,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-13",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.005,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-13",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "小烧",
+      "score": 0.096,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-14",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.003,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-14",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-15",
+      "event": "rise",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.031,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-15",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0.001,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-16",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "小烧",
+      "score": 0.101,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-16",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.029,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-17",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-17",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "基本不烧",
+      "score": 0,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-18",
+      "event": "rise",
+      "actual": "基本不烧",
+      "verdict": "小烧",
+      "score": 0.112,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-18",
+      "event": "set",
+      "actual": "微烧",
+      "verdict": "基本不烧",
+      "score": 0.012,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-19",
+      "event": "rise",
+      "actual": "小烧",
+      "verdict": "小烧",
+      "score": 0.09,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-19",
+      "event": "set",
+      "actual": "中到大烧",
+      "verdict": "微烧",
+      "score": 0.067,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-20",
+      "event": "rise",
+      "actual": "大烧",
+      "verdict": "微烧",
+      "score": 0.041,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "GFS",
+      "date": "2023-09-20",
+      "event": "set",
+      "actual": "基本不烧",
+      "verdict": "微烧",
+      "score": 0.033,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-11",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-11",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-12",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-12",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-13",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-13",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-14",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-14",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-15",
+      "event": "rise",
+      "actual": "小到中烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-15",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-16",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-16",
+      "event": "set",
+      "actual": "小到中烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-17",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-17",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-18",
+      "event": "rise",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-18",
+      "event": "set",
+      "actual": "微烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-19",
+      "event": "rise",
+      "actual": "小烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-19",
+      "event": "set",
+      "actual": "中到大烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-20",
+      "event": "rise",
+      "actual": "大烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2023-09",
+      "model": "EC",
+      "date": "2023-09-20",
+      "event": "set",
+      "actual": "基本不烧",
+      "missing": "2023 年无相同 IFS 0.25° 产品。实查 IFS 0.4° 的关键等压面字段缺失。"
+    },
+    {
+      "window": "2025-05",
+      "model": "GFS",
+      "date": "2025-05-03",
+      "event": "set",
+      "actual": "微烧",
+      "verdict": "小烧",
+      "score": 0.137,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025-05",
+      "model": "GFS",
+      "date": "2025-05-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "小烧",
+      "score": 0.082,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025-05",
+      "model": "GFS",
+      "date": "2025-05-09",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "中到大烧",
+      "score": 0.634,
+      "modelId": "gfs_global"
+    },
+    {
+      "window": "2025-05",
+      "model": "EC",
+      "date": "2025-05-03",
+      "event": "set",
+      "actual": "微烧",
+      "verdict": "小到中烧",
+      "score": 0.183,
+      "modelId": "ecmwf_ifs025"
+    },
+    {
+      "window": "2025-05",
+      "model": "EC",
+      "date": "2025-05-04",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "微烧",
+      "score": 0.059,
+      "modelId": "ecmwf_ifs025"
+    },
+    {
+      "window": "2025-05",
+      "model": "EC",
+      "date": "2025-05-09",
+      "event": "set",
+      "actual": "小到中烧",
+      "verdict": "小烧",
+      "score": 0.132,
+      "modelId": "ecmwf_ifs025"
+    }
+  ],
+  "weather": "https://open-meteo.com/en/docs/historical-forecast-api",
+  "aerosol": "https://open-meteo.com/en/docs/air-quality-api",
+  "description": "上海单点，四段预先确定的连续日期。实况取原站记录的真实质量字段。预报取本站同一套光路计算和固定分级。分母只包括有观测且模式资料完整的时次；矩阵行是实况，列是回算。档案合并相邻模式时次，不能解释为固定提前量的业务命中率。多数类参考为每组总是猜该组最常见观测等级的回顾性结果。"
+}
