@@ -2,11 +2,18 @@ import { useEffect, useMemo, useState } from "react";
 import { eventDate, eventLabel, eventOptions } from "../lib/sky/forecast.mjs";
 import { pointCoverage } from "../lib/sky/weather.mjs";
 import { mapCoverage } from "../lib/sky/model-runs.mjs";
+import { loadBundle } from "../lib/sky/map-cache.mjs";
 import { regions } from "../lib/sky/regions.mjs";
 
 const interval = 300000;
-async function loadWindow(city) {
-  if (!city) return mapCoverage();
+async function loadWindow(city, region) {
+  if (region) {
+    try {
+      return await loadBundle(region);
+    } catch {
+      return mapCoverage();
+    }
+  }
   const { resolvePlace } = await import("../lib/sky/places.mjs");
   return pointCoverage(await resolvePlace(city));
 }
@@ -36,11 +43,11 @@ export function useForecastWindow({ city, region, event }) {
       last = time;
       setNow(time);
       try {
-        const data = await loadWindow(city);
-        if (!closed) setResult({ city, data });
+        const data = await loadWindow(city, region);
+        if (!closed) setResult({ city, region, data });
       } catch {
         // Preserve direct access if only the bulk availability query fails.
-        if (!closed) setResult({ city, failed: true });
+        if (!closed) setResult({ city, region, failed: true });
       }
     }
     check();
@@ -54,9 +61,9 @@ export function useForecastWindow({ city, region, event }) {
       clearInterval(timer);
       document.removeEventListener("visibilitychange", check);
     };
-  }, [city, today]);
+  }, [city, region, today]);
 
-  const active = result?.city === city ? result : null;
+  const active = result?.city === city && result?.region === region ? result : null;
   const data = active?.data;
   const options = useMemo(() => choices(data, region, now), [data, region, now]);
   const last = Object.values(options).at(-1);
@@ -72,7 +79,9 @@ export function useForecastWindow({ city, region, event }) {
   return {
     options, message, through: data?.through,
     unavailable: !!data && !available,
-    canRequest: available || active?.failed,
+    // Give the same-origin cache the first chance before starting a heavy worker.
+    canRequest: (available && (!region || !!active)) || active?.failed,
+    bundle: data?.grids ? data : null,
     checkedAt: Math.floor(now / interval),
   };
 }

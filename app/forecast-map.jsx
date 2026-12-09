@@ -11,6 +11,7 @@ import {
   eventDate,
 } from "./shared";
 import { useForecastWindow } from "./use-forecast-window";
+import { unpackGrid } from "../lib/sky/map-cache.mjs";
 import { regions } from "../lib/sky/regions.mjs";
 import {
   bands,
@@ -195,14 +196,18 @@ export function MapView() {
     () => ({ region, date, event: phase, model, through }),
     [region, date, phase, model, through],
   );
+  const cached = useMemo(
+    () => unpackGrid(range.bundle, params),
+    [range.bundle, params, range.checkedAt],
+  );
   const graphic = useSpatialGraphic(
-    initialized && range.canRequest ? "map" : null, params, revision,
+    initialized && range.canRequest && !cached ? "map" : null, params, revision,
   );
   const state = range.unavailable
     ? { error: "所选时段缺少完整资料，请选择其他日出或日落。" }
     : graphic;
   const geo = useData("east-asia.json"),
-    grid = state.data,
+    grid = cached || state.data,
     cities = groups[region];
   const selected = picked?.key === key ? picked : null;
   const valid = grid?.cells.filter((c) => Number.isFinite(c.score)).length;
@@ -243,6 +248,7 @@ export function MapView() {
             {grid?.run
               ? " · 起报 " + grid.run.slice(0, 13).replace("T", " ") + " UTC"
               : ""}
+            {grid?.precomputed ? " · 预计算" : ""}
           </div>
           <div className="geo-frame">
             <MapFigure
@@ -257,7 +263,7 @@ export function MapView() {
                 {geo.error ||
                   state.error ||
                   state.progress ||
-                  "正在读取地理底图和模式资料…"}
+                  "正在读取地图…"}
               </p>
             )}
           </div>

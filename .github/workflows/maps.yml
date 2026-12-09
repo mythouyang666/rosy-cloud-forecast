@@ -1,0 +1,101 @@
+name: Forecast maps and Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "16,46 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: forecast-pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      snapshot: ${{ steps.plan.outputs.snapshot }}
+      changed: ${{ steps.plan.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - id: plan
+        run: node scripts/precompute-maps.mjs plan
+
+  maps:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 26
+    strategy:
+      fail-fast: false
+      matrix:
+        region: [central, northeast, southwest, south, northwest, japan]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node scripts/precompute-maps.mjs "${{ matrix.region }}"
+        env:
+          MAP_PLAN: ${{ needs.check.outputs.snapshot }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: grid-${{ matrix.region }}
+          path: docs/map-data/${{ matrix.region }}.json
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  build:
+    runs-on: ubuntu-latest
+    needs: [check, maps]
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: grid-*
+          merge-multiple: true
+          path: docs/map-data
+      - run: node scripts/precompute-maps.mjs validate
+        env:
+          MAP_PLAN: ${{ needs.check.outputs.snapshot }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+          retention-days: 1
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

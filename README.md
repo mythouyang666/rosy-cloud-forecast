@@ -21,4 +21,10 @@ npm run build
 python3 -m http.server 8080 --directory docs
 ```
 
-在浏览器中打开 `http://localhost:8080/`。GitHub Pages 从 `main` 分支的 `docs/` 目录发布。更新预报代码后重新构建，将源码与生成的 `docs/` 一同提交即可更新网站。
+在浏览器中打开 `http://localhost:8080/`。线上由 [GitHub Actions](https://github.com/mythouyang666/rosy-cloud-forecast/actions/workflows/maps.yml) 运行测试、重新构建并发布 GitHub Pages。站点发布来源选择 GitHub Actions。推送到 `main` 或在 Actions 页手动运行均可触发。仅本地构建时没有预计算数据，浏览器会按原有方式计算。
+
+## 地图缓存
+
+每小时第 16 和 46 分钟检查模式起报、可用时效及北京时间日期。GitHub 的定时运行可能排队。模式批次、内核和覆盖范围相同时，沿用已发布的对应格点。无变更时跳过重算，每六小时至少重新确认一次。计算结果按地区拆分，保留日期、模式、起报、气溶胶批次及原始精度的鲜艳度。生成文件只进入发布包，仓库不积累逐次预报。
+
+六个区域由标准 Linux 运行器并行计算。发布前核对范围、时段和网格，单个缺图由浏览器补算，覆盖率低于 90% 时保留原发布。打开地图优先从同站 `map-data/` 读取。文件过期、缺失或损坏会回退到原有的气象网格计算。公开仓库若 60 天无活动，GitHub 可能停用定时工作流，可在 Actions 页重新启用。
