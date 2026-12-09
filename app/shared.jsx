@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { origin, events, eventDate } from "../lib/sky/forecast.mjs";
-export { origin, events, eventDate };
+import { origin, isEvent, eventDate, eventLabel } from "../lib/sky/forecast.mjs";
+export { origin, isEvent, eventDate, eventLabel };
 export function useData(path) {
   const [state, set] = useState({ path: null, data: null, error: "" });
   useEffect(() => {
@@ -50,7 +50,7 @@ export function Box({ title, children }) {
     </section>
   );
 }
-export function Notice() {
+export function Notice({ message }) {
   return (
     <section className="notice">
       <p>
@@ -58,17 +58,23 @@ export function Notice() {
         ECMWF，气溶胶取自
         CAMS。沿日出、日落方向计算云层受光和遮挡，给出本地点的朝霞与晚霞预报。模式随新资料更新，起报时间以预报表为准，日出日落均使用北京时间。
       </p>
+      {message && <p className="forecast-range" role="status">{message}</p>}
     </section>
   );
 }
-export function EventSelect({ value, onChange }) {
+export function EventSelect({ value, onChange, range }) {
   return (
     <select
       aria-label="预报时段"
       value={value}
       onChange={(e) => onChange(e.target.value)}
     >
-      {Object.entries(events).map(([k, v]) => (
+      {!Object.hasOwn(range.options, value) && (
+        <option value={value} disabled>
+          {eventLabel(value)}{range.unavailable ? "（缺资料）" : ""}
+        </option>
+      )}
+      {Object.entries(range.options).map(([k, v]) => (
         <option key={k} value={k}>
           {v}
         </option>
@@ -104,16 +110,14 @@ export function DataStatus({ state }) {
   );
 }
 export function useQuerySelection() {
-  const [selection, setSelection] = useState(null);
-  useEffect(() => {
+  return useState(() => {
     const p = new URLSearchParams(location.search);
-    setSelection({
+    return {
       city: p.get("city") || "上海",
       model: p.get("model") === "EC" ? "EC" : "GFS",
-      event: Object.hasOwn(events, p.get("event")) ? p.get("event") : "set_1",
-    });
-  }, []);
-  return [selection, setSelection];
+      event: isEvent(p.get("event")) ? p.get("event") : "set_1",
+    };
+  });
 }
 export function SourceCredits() {
   return (

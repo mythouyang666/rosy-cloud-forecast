@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import { useForecastWindow } from "./use-forecast-window";
 import { intensityGrades } from "../lib/sky/engine.mjs";
 import { bands } from "../lib/sky/map-drawing.mjs";
 import { aerosolGrade, aerosolGrades } from "../lib/sky/aerosol.mjs";
@@ -12,7 +13,6 @@ import {
   ModelSelect,
   useData,
   useQuerySelection,
-  events,
   eventDate,
   SourceCredits,
 } from "./shared";
@@ -117,7 +117,7 @@ function Sources() {
     </>
   );
 }
-function CityForm({ selection, change, refresh }) {
+function CityForm({ selection, change, refresh, range }) {
   const [input, setInput] = useState(""),
     [term, setTerm] = useState(""),
     [show, setShow] = useState(false);
@@ -151,6 +151,7 @@ function CityForm({ selection, change, refresh }) {
     >
       <EventSelect
         value={selection.event}
+        range={range}
         onChange={(event) => select({ event })}
       />
       <ModelSelect
@@ -211,19 +212,19 @@ function CityForm({ selection, change, refresh }) {
   );
 }
 function Forecast({ detailed = false }) {
-  const [sel, setSel] = useQuerySelection(),
+  const [curr, setSel] = useQuerySelection(),
     [revision, setRevision] = useState(0),
     [expanded, setExpanded] = useState(false),
     [acc, setAcc] = useState(false);
-  const curr = sel || { city: "上海", model: "GFS", event: "set_1" };
-  const [tick, setTick] = useState(0);
-  useEffect(() => {
-    const timer = setInterval(() => setTick((x) => x + 1), 300000);
-    return () => clearInterval(timer);
-  }, []);
-  const state = useData(
-    sel ? api("forecast", { ...sel, v: revision + "-" + tick }) : null,
+  const range = useForecastWindow(curr);
+  const forecast = useData(
+    range.canRequest
+      ? api("forecast", { ...curr, v: revision + "-" + range.checkedAt })
+      : null,
   );
+  const state = range.unavailable
+    ? { error: "所选时段缺少完整资料，请选择其他日出或日落。" }
+    : forecast;
   const d = state.data,
     ready = d?.status === "ready",
     qs = new URLSearchParams(curr).toString();
@@ -245,8 +246,9 @@ function Forecast({ detailed = false }) {
   };
   return (
     <>
-      <Notice />
+      <Notice message={range.message} />
       <CityForm
+        range={range}
         selection={curr}
         change={change}
         refresh={() => setRevision((x) => x + 1)}
@@ -303,7 +305,7 @@ function Forecast({ detailed = false }) {
           预报地图
         </a>
       </div>
-      {(expanded || detailed) && (
+      {(expanded || detailed) && range.canRequest && (
         <Box title="大气截面">
           <SectionPlot data={d} selection={curr} />
         </Box>

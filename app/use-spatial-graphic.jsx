@@ -12,7 +12,7 @@ export function useSpatialGraphic(kind, params, revision = 0) {
       setState({ key, data: entry.data });
       return;
     }
-    const worker = new Worker(new URL("spatial/forecast-worker.js?v=3", document.baseURI), {
+    const worker = new Worker(new URL("spatial/forecast-worker.js?v=4", document.baseURI), {
       type: "module",
     });
     function fail(message) {

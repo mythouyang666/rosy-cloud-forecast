@@ -6,9 +6,11 @@ import {
   EventSelect,
   ModelSelect,
   useData,
-  events,
+  isEvent,
+  eventLabel,
   eventDate,
 } from "./shared";
+import { useForecastWindow } from "./use-forecast-window";
 import { regions } from "../lib/sky/regions.mjs";
 import {
   bands,
@@ -162,7 +164,7 @@ export function MapView() {
       choice = p.get("event"),
       m = p.get("model"),
       city = p.get("city") || "";
-    if (Object.hasOwn(events, choice)) setEvent(choice);
+    if (isEvent(choice)) setEvent(choice);
     if (m === "EC") setModel(m);
     if (p.has("region") && Object.hasOwn(groups, p.get("region"))) {
       setRegion(p.get("region"));
@@ -177,14 +179,28 @@ export function MapView() {
   }, []);
 
   const [picked, setPicked] = useState(null);
+  const range = useForecastWindow({ region, event });
   const date = eventDate(event);
+  useEffect(() => {
+    if (!initialized) return;
+    const query = new URLSearchParams(location.search);
+    for (const [k, v] of Object.entries({ event, region, model })) query.set(k, v);
+    history.replaceState(null, "", location.pathname + "?" + query);
+  }, [initialized, event, region, model]);
   const phase = event.startsWith("rise") ? "rise" : "set";
   const key = [region, date, phase, model].join("/");
+  const endOfDay = Date.parse(date + "T23:59:59+08:00") / 1000;
+  const through = range.through < endOfDay ? range.through : undefined;
   const params = useMemo(
-    () => ({ region, date, event: phase, model }),
-    [region, date, phase, model],
+    () => ({ region, date, event: phase, model, through }),
+    [region, date, phase, model, through],
   );
-  const state = useSpatialGraphic(initialized ? "map" : null, params, revision);
+  const graphic = useSpatialGraphic(
+    initialized && range.canRequest ? "map" : null, params, revision,
+  );
+  const state = range.unavailable
+    ? { error: "所选时段缺少完整资料，请选择其他日出或日落。" }
+    : graphic;
   const geo = useData("east-asia.json"),
     grid = state.data,
     cities = groups[region];
@@ -195,10 +211,10 @@ export function MapView() {
     region === "中东" ? "中东部" : region === "日本" ? "日韩" : region;
   return (
     <>
-      <Notice />
+      <Notice message={range.message} />
       <div className="toolbar wrap">
         <button onClick={() => bump((x) => x + 1)}>提交</button>
-        <EventSelect value={event} onChange={setEvent} />
+        <EventSelect range={range} value={event} onChange={setEvent} />
         <select
           aria-label="地区"
           value={region}
@@ -216,7 +232,7 @@ export function MapView() {
       </div>
 
       <Box
-        title={regionName + "　" + events[event] + "　" + model + " 火烧云地图"}
+        title={regionName + "　" + eventLabel(event) + "　" + model + " 火烧云地图"}
       >
         <figure className="weather-paper region-paper">
           <figcaption>
