@@ -263,6 +263,97 @@ small {
   color: var(--cream);
   font-weight: 700;
 }
+.photo-schedule .cap {
+  flex-wrap: wrap;
+}
+.photo-schedule .cap span {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cfdeef;
+  overflow-wrap: anywhere;
+}
+.photo-schedule dl {
+  margin: 0;
+  padding: 0 1rem;
+  container: schedule / inline-size;
+}
+.photo-row {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.65em 0;
+  border-bottom: 1px solid #ffffff30;
+  line-height: 1.45;
+}
+.photo-astro { --light: #baafea; }
+.photo-nautical { --light: #94aefd; }
+.photo-blue { --light: #75d6ff; }
+.photo-glow { --light: #ff9c87; }
+.photo-sun { --light: #ffeac0; }
+.photo-gold { --light: #ffc16a; }
+.photo-row dt {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-weight: 600;
+}
+.photo-row dt::before {
+  content: "";
+  width: 0.48em;
+  height: 0.48em;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--light);
+}
+.photo-row dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12em;
+  gap: 1em;
+  align-items: center;
+  margin: 0;
+}
+.photo-clock {
+  grid-column: 2;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.photo-glow .photo-clock, .photo-sun .photo-clock {
+  color: var(--light);
+  font-weight: 650;
+}
+.photo-track {
+  position: relative;
+  height: 0.36em;
+  border-radius: 1em;
+  background: #ffffff14;
+}
+.photo-track span {
+  position: absolute;
+  height: 100%;
+  min-width: 3px;
+  border-radius: inherit;
+  background: var(--light);
+}
+.photo-sun .photo-track span {
+  height: 1em;
+  top: -0.32em;
+}
+.box .photo-note {
+  color: #b6c7db;
+  padding: 0.7rem 1rem;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+@container schedule (max-width: 31em) {
+  .photo-track { display: none; }
+  .photo-row dd { display: block; text-align: right; }
+  .photo-row { grid-template-columns: auto minmax(0, 1fr); }
+}
+@container schedule (max-width: 14em) {
+  .photo-row { grid-template-columns: 1fr; gap: 0.2em; }
+  .photo-row dd { text-align: left; padding-left: 1em; }
+}
 .actions,
 .twocol {
   display: grid;

@@ -6,7 +6,7 @@ import { loadBundle } from "../lib/sky/map-cache.mjs";
 import { regions } from "../lib/sky/regions.mjs";
 
 const interval = 300000;
-async function loadWindow(city, region) {
+async function loadWindow(city, region, onPlace) {
   if (region) {
     try {
       return await loadBundle(region);
@@ -15,7 +15,9 @@ async function loadWindow(city, region) {
     }
   }
   const { resolvePlace } = await import("../lib/sky/places.mjs");
-  return pointCoverage(await resolvePlace(city));
+  const place = await resolvePlace(city);
+  onPlace(place);
+  return pointCoverage(place);
 }
 
 function choices(data, region, now) {
@@ -32,6 +34,7 @@ function choices(data, region, now) {
 
 export function useForecastWindow({ city, region, event }) {
   const [result, setResult] = useState(null);
+  const [location, setLocation] = useState(null);
   const [now, setNow] = useState(Date.now);
   const today = eventDate("rise_1", now);
   useEffect(() => {
@@ -43,7 +46,9 @@ export function useForecastWindow({ city, region, event }) {
       last = time;
       setNow(time);
       try {
-        const data = await loadWindow(city, region);
+        const data = await loadWindow(city, region, (place) => {
+          if (!closed) setLocation({ city, place });
+        });
         if (!closed) setResult({ city, region, data });
       } catch {
         // Preserve direct access if only the bulk availability query fails.
@@ -77,6 +82,8 @@ export function useForecastWindow({ city, region, event }) {
       : "暂无三种资料共同覆盖的时段。";
   }
   return {
+    place: !region && location?.city === city ? location?.place : null,
+    date: eventDate(event, now),
     options, message, through: data?.through,
     unavailable: !!data && !available,
     // Give the same-origin cache the first chance before starting a heavy worker.

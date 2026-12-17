@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import { useForecastWindow } from "./use-forecast-window";
+import { PhotographySchedule } from "./photography-schedule";
 import { intensityGrades } from "../lib/sky/engine.mjs";
 import { bands } from "../lib/sky/map-drawing.mjs";
 import { aerosolGrade, aerosolGrades } from "../lib/sky/aerosol.mjs";
@@ -342,6 +343,13 @@ function Forecast({ detailed = false }) {
           )}
         </Box>
       )}
+      <PhotographySchedule
+        place={ready ? { name: d.city, lat: d.lat, lon: d.lon } : range.place}
+        date={range.date}
+        event={curr.event}
+        forecast={d}
+        error={state.error}
+      />
       <section className="box pad">
         <div className="between">
           <h2>准确率（Disclaimer）</h2>
